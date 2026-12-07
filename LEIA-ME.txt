@@ -1,11 +1,35 @@
-GESTÃO+ | Instalação no celular
+GESTÃO+ — VERSÃO COM SINCRONIZAÇÃO NA NUVEM
 
-1. Publique todos os arquivos desta pasta juntos, na mesma pasta de um site HTTPS (por exemplo, GitHub Pages).
-2. Acesse o endereço terminado em /gestao_vendas.html no navegador do celular.
-3. No primeiro acesso, o convite aparecerá automaticamente. Toque em Adicionar à tela inicial e confirme, ou siga as instruções do navegador.
-4. Se fechar o convite, ele continua disponível em Ajustes > Instalar aplicativo.
-5. O modo offline fica disponível após a primeira carga online e a instalação do service worker.
+ANTES DE ATUALIZAR
+Exporte o backup JSON do aplicativo anterior em todos os aparelhos que tenham registros importantes. Bases locais diferentes NÃO são mescladas automaticamente. Escolha a base principal e preserve os demais backups. Mantenha o mesmo endereço do GitHub Pages, a mesma conta do navegador e a mesma origem para que a base local anterior continue disponível.
 
-Dados: o sistema continua usando a chave gestao-plus-v1. Ao mudar de endereço/origem, exporte o backup JSON do sistema anterior e importe no novo. Não há sincronização entre dispositivos.
+1. CRIE O BANCO
+- Acesse https://supabase.com/dashboard, crie um projeto (plano Free se adequado ao seu volume).
+- Em SQL Editor > New query, cole todo o conteúdo de configurar_supabase.sql e execute (Run).
+- Em Authentication > Users, crie um usuário com e-mail e senha forte (Add user / Create new user). Marque a confirmação de e-mail se essa opção aparecer. Ative o provedor de e-mail; não é necessário abrir cadastro público.
+- Em Connect ou Project Settings > API Keys, copie a Project URL e a chave pública publishable (ou anon legada). NÃO use service_role, secret, senha do banco ou senha da conta administrativa do Supabase no aplicativo. O usuário criado em Authentication é distinto da sua conta administrativa.
 
-Teste local no computador: python3 -m http.server 8080; abra http://localhost:8080/gestao_vendas.html. Para instalar pelo celular, use HTTPS.
+2. ATUALIZE O SITE
+- Abra o repositório GitHub Pages já utilizado.
+- Substitua os 6 arquivos de execução pelos deste pacote: gestao_vendas.html, manifest.webmanifest, sw.js, icone-180.png, icone-192.png e icone-512.png. Não altere o nome dos arquivos nem o endereço de acesso. Não é necessário publicar este README ou o SQL.
+- Confirme o commit e a publicação em Actions. Abra o endereço HTTPS. Se a versão antiga ainda aparecer, atualize a página online e feche/reabra o PWA. NÃO limpe os dados do site antes de exportar o backup e migrar a base.
+
+3. PRIMEIRA CONEXÃO
+- No aparelho que contém a base principal, vá a Ajustes > Sincronização na nuvem > Conectar à nuvem.
+- Informe a Project URL, a chave pública, o e-mail e a senha do usuário criado em Authentication.
+- Na primeira criação da base, confirme a criação e escolha enviar os dados LOCAIS deste aparelho (OK), ou iniciar uma base vazia (Cancelar na segunda pergunta).
+- Se a base já existir, o aplicativo carrega os dados da nuvem, sem substituir a base remota com os dados locais.
+- Em outros aparelhos, repita a conexão com a MESMA URL, chave pública e conta. Nenhuma importação adicional é necessária.
+- Se o endereço do aplicativo mudou, restaure o backup principal antes da primeira conexão. Não restaure backups de outras bases na nuvem sem entender que isso substitui todos os dados compartilhados.
+
+4. FUNCIONAMENTO
+- A nuvem é a fonte principal no modo sincronizado. A consulta ocorre a cada 5 segundos enquanto o app está visível e sem formulário aberto; também ao fechar o formulário ou voltar à aplicação. Há botão Sincronizar agora em Ajustes.
+- O aplicativo exige confirmação do servidor para gravar. Se houver conflito, feche o formulário, sincronize e refaça a operação. Se uma gravação não for confirmada, verifique o histórico antes de repetir (a resposta pode ter se perdido após o servidor gravar).
+- Sem internet, o modo nuvem não aceita novas gravações; não há fila offline. O modo local independente continua disponível, mas não deve ser usado para registrar vendas que deveriam ir à base compartilhada.
+- A sessão é mantida em memória enquanto o app permanece aberto. Após recarregar/encerrar, faça login novamente; a URL, a chave pública e o e-mail ficam no navegador, mas a senha e os tokens não são gravados pelo aplicativo.
+- Use a mesma conta nos seus próprios aparelhos. Esta versão não inclui perfis separados de funcionários, auditoria por operador ou permissões por função. Cada usuário autenticado distinto possui uma base separada.
+- O SQL restringe acesso à linha do próprio usuário por RLS e exige incremento de revisão. A aplicação envia a base como um documento JSON; adequado para pequenos negócios, não para grande volume de operações simultâneas.
+- Exportação JSON e CSV mantidas. Restauração/limpeza/exemplos em modo nuvem modificam a base de TODOS os aparelhos. Faça backups periódicos.
+
+VALIDAÇÃO
+Testes no Chromium com dois contextos e armazenamento/API simulados: login, criação e leitura da base, duas vendas concorrentes, conflito de revisão, atualização da segunda sessão, nova venda após sincronização e exclusão com recomposição de estoque. Sem acesso a um projeto Supabase real: é necessário validar a configuração e a execução do SQL em seu projeto. A instalação PWA depende do navegador/HTTPS.

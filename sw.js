@@ -1,5 +1,5 @@
 const PREFIX='gestao-plus:'+self.registration.scope+':';
-const CACHE=PREFIX+'v2-install';
+const CACHE=PREFIX+'v3-cloud';
 const APP=new URL('./gestao_vendas.html',self.registration.scope).href;
 const ASSETS=['./gestao_vendas.html','./manifest.webmanifest','./icone-192.png','./icone-512.png','./icone-180.png'].map(p=>new URL(p,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
