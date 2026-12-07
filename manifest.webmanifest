@@ -1,0 +1,26 @@
+{
+  "id": "./gestao_vendas.html",
+  "name": "Gestão+ | Vendas e custos",
+  "short_name": "Gestão+",
+  "description": "Gestão de vendas, insumos, fichas técnicas e precificação.",
+  "lang": "pt-BR",
+  "start_url": "./gestao_vendas.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#12382e",
+  "icons": [
+    {
+      "src": "./icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

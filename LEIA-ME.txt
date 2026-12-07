@@ -1,0 +1,11 @@
+GESTÃO+ | Instalação no celular
+
+1. Publique todos os arquivos desta pasta juntos, na mesma pasta de um site HTTPS (por exemplo, GitHub Pages).
+2. Acesse o endereço terminado em /gestao_vendas.html no navegador do celular.
+3. No primeiro acesso, o convite aparecerá automaticamente. Toque em Adicionar à tela inicial e confirme, ou siga as instruções do navegador.
+4. Se fechar o convite, ele continua disponível em Ajustes > Instalar aplicativo.
+5. O modo offline fica disponível após a primeira carga online e a instalação do service worker.
+
+Dados: o sistema continua usando a chave gestao-plus-v1. Ao mudar de endereço/origem, exporte o backup JSON do sistema anterior e importe no novo. Não há sincronização entre dispositivos.
+
+Teste local no computador: python3 -m http.server 8080; abra http://localhost:8080/gestao_vendas.html. Para instalar pelo celular, use HTTPS.
